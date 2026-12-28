@@ -6,6 +6,9 @@
 # cmd.exe can misread labels in batch files with LF line endings.
 *.cmd text eol=crlf
 
+# bash can't run scripts with CRLF line endings.
+*.sh text eol=lf
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

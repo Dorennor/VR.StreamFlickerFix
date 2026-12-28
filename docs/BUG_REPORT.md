@@ -6,7 +6,7 @@ Updated 2026-12-28 for driver 621.47 and Windows 11 build 26300.10253. New since
 
 - While a fullscreen or borderless D3D11 game is shown by `Hardware: Independent Flip`, desktop capture receives an **old frame about every third frame**. Stream viewers see constant full-screen flashing. The local screen looks fine.
 - Both capture APIs are affected: **Windows Graphics Capture** and **DXGI Desktop Duplication**. Discord and Telegram only pass on what they receive.
-- It reproduces with a ~70-line D3D11 program. The capture program reads the frame number drawn in each picture, so the result is a count, not an impression.
+- It reproduces with a ~60-line D3D11 program. The capture program reads the frame number drawn in each picture, so the result is a count, not an impression.
 - Forcing composition (`Composed: Flip`) with a **4x4 px, almost invisible topmost window** removes the problem completely: 0 old frames.
 
 ## System
