@@ -32,4 +32,6 @@ dotnet test
 powershell -ExecutionPolicy Bypass -File installer\Build-Installer.ps1   # builds the setup
 ```
 
-`repro` holds a reproducer that needs no game: run `build.cmd`, then `repro.cmd`. Details of the bug: [docs/BUG_REPORT.md](docs/BUG_REPORT.md).
+## The bug
+
+A reproducer that needs no game, and the full bug report: [VR.StaleFrameRepro](https://github.com/Dorennor/VR.StaleFrameRepro).
