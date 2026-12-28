@@ -14,7 +14,7 @@ The app remembers its last state and starts with Windows. You can turn autostart
 
 ## How it works
 
-On the affected system (RTX 5080 Laptop GPU, external monitor), about every third captured frame is an old one while a game is shown by `Hardware: Independent Flip`. The app keeps an almost invisible 4x4 px window above everything in the corner of each monitor. Windows then composes the picture (`Composed: Flip`), and captured frames are correct.
+On the affected system (RTX 5080 Laptop GPU, external monitor), captured frames keep showing one old picture (one swap chain buffer is stuck) while a game is shown by `Hardware: Independent Flip`. The app keeps an almost invisible 4x4 px window above everything in the corner of each monitor. Windows then composes the picture (`Composed: Flip`), and captured frames are correct.
 
 It doesn't touch game files or processes, so it isn't tied to particular games. It can't help if a game uses true exclusive fullscreen, where no window can be shown above it: use borderless there.
 

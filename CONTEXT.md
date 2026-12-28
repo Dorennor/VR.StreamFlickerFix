@@ -11,15 +11,12 @@ Tray app modelled on VR.KeepAwake (same tray, settings window and storage), swit
 the monitor (`wgc` = Windows Graphics Capture as Discord uses it, `dda` = Desktop Duplication) and counts frames older than one already seen.
 The WGC border must be off (`IsBorderRequired(false)`): the yellow border itself forces composition and hides the bug.
 
-## Measured 2026-12-28 (driver 621.47, Windows 26300.10253, installed 1.0.0)
-| Fix | Capture | Stale frames |
-|---|---|---|
-| off | WGC, 240 fps | 40 of 119 |
-| on | WGC, 60 / 240 / unlimited fps | 0 of 119 / 118 / 119 |
-| on | DDA, 240 fps | 0 of 478 |
-| off again | WGC, 240 fps | 39 of 119 |
+**Anything above the test window hides the bug, including Windows' own Auto HDR notification** (~5 s after the window opens). Turn it off for measurements
+(`HKCU\...\Notifications\Settings\Windows.SystemToast.Graphics.AutoHDR`, `Enabled`=0, then delete the value) and check that PresentMon shows one mode for the whole run.
+Env for `run.sh`: `SECONDS_TRACED`, `CAPTURE_DELAY`. `matrix.sh buffers|monitors` runs the series.
 
-Turning it on mid-run stops the stale frames. Median PresentMon DisplayLatency at 200 fps: 5.1 ms off, 11.4 ms on (one run each).
-Real games: confirmed in use on 2026-12-28 (streams are clean).
+## Results
+All numbers are in `docs/BUG_REPORT.md` (clean runs of 2026-12-29). Key finding: one swap chain buffer of N is stuck for capture; the Intel output is clean.
+Confirmed in real streams on 2026-12-28.
 
 Automatic stream detection was tried through the registry (CapabilityAccessManager, `graphicsCapture*`): active captures did not show up there.

@@ -1,6 +1,6 @@
 // Captures the monitor like a streaming app and reads the frame number drawn by game.exe.
 // A number lower than one already seen = a stale frame.
-// usage: capture.exe wgc|dda [seconds=5] [buffers=2] [hold ms=0] [monitor=0]
+// usage: capture.exe wgc|dda [seconds=5] [buffers=2] [hold ms=0] [monitor=0] [swap chain buffers of the game=3]
 #include <windows.h>
 #include <d3d11.h>
 #include <dxgi1_6.h>
@@ -23,6 +23,7 @@ namespace gc = winrt::Windows::Graphics::Capture;
 namespace gd = winrt::Windows::Graphics::DirectX;
 com_ptr<ID3D11Device> dev; com_ptr<ID3D11DeviceContext> ctx; com_ptr<ID3D11Texture2D> staging;
 int frames, stale, unreadable; unsigned top; std::map<unsigned, int> staleIds; std::string track;
+int gameBuffers = 3, live[16];   // new frames per swap chain buffer (frame number modulo buffer count)
 int Read(ID3D11Texture2D* t)
 {
     D3D11_TEXTURE2D_DESC d; t->GetDesc(&d);
@@ -47,11 +48,11 @@ void Count(int n)
     frames++;
     if (n < 0) { unreadable++; track += '?'; }
     else if ((unsigned)n < top) { stale++; staleIds[n]++; track += 'x'; }
-    else { top = n; track += '.'; }
+    else { if ((unsigned)n > top) live[n % gameBuffers]++; top = n; track += '.'; }
 }
 int main(int c, char** v)
 {
-    std::string mode = c > 1 ? v[1] : "wgc"; int seconds = c > 2 ? atoi(v[2]) : 5, buffers = c > 3 ? atoi(v[3]) : 2, hold = c > 4 ? atoi(v[4]) : 0, monitor = c > 5 ? atoi(v[5]) : 0;
+    std::string mode = c > 1 ? v[1] : "wgc"; int seconds = c > 2 ? atoi(v[2]) : 5, buffers = c > 3 ? atoi(v[3]) : 2, hold = c > 4 ? atoi(v[4]) : 0, monitor = c > 5 ? atoi(v[5]) : 0; gameBuffers = c > 6 ? atoi(v[6]) : 3;
     init_apartment(); SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     com_ptr<IDXGIFactory1> f; CreateDXGIFactory1(IID_PPV_ARGS(f.put()));
     com_ptr<IDXGIAdapter1> use; com_ptr<IDXGIOutput> out; DXGI_OUTPUT_DESC od;
@@ -90,6 +91,7 @@ int main(int c, char** v)
         s.Close(); pool.Close();
     }
     printf("%s: %d frames, %d STALE, %d unreadable, %zu different stale images\n", mode.c_str(), frames, stale, unreadable, staleIds.size());
+    printf("  new frames by swap chain buffer:"); for (int i = 0; i < gameBuffers; i++) printf(" %d", live[i]); printf("\n");
     int k = 0; for (auto& [id, cnt] : staleIds) if (k++ < 5) printf("  stale frame number %u seen %d times\n", id, cnt);
     printf("%s\n", track.substr(0, 240).c_str());
 }
