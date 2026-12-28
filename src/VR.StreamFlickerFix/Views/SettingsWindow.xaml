@@ -1,0 +1,46 @@
+<ui:FluentWindow
+    x:Class="VR.StreamFlickerFix.Views.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Title="VR.StreamFlickerFix"
+    Width="400"
+    MinWidth="0"
+    MinHeight="0"
+    x:ClassModifier="internal"
+    ExtendsContentIntoTitleBar="True"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ResizeMode="NoResize"
+    SizeToContent="Height"
+    WindowBackdropType="Mica"
+    WindowCornerPreference="Round"
+    WindowStartupLocation="CenterScreen">
+    <StackPanel>
+        <ui:TitleBar
+            Title="VR.StreamFlickerFix"
+            ShowMaximize="False"
+            ShowMinimize="False" />
+
+        <StackPanel Margin="16,4,16,16">
+            <ui:CardControl Icon="{ui:SymbolIcon ShareScreenStart24}">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Fix stream flicker" />
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="Turn on while streaming a DX11 game" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch AutomationProperties.Name="Fix stream flicker" IsChecked="{Binding FixEnabled}" />
+            </ui:CardControl>
+
+            <ui:CardControl Margin="0,6,0,0" Icon="{ui:SymbolIcon Power24}">
+                <ui:CardControl.Header>
+                    <TextBlock Text="Start with Windows" />
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch AutomationProperties.Name="Start with Windows" IsChecked="{Binding StartWithWindows}" />
+            </ui:CardControl>
+        </StackPanel>
+    </StackPanel>
+</ui:FluentWindow>

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/installer/">
+    <File Path="installer/Build-Installer.ps1" />
+    <File Path="installer/StreamFlickerFix.iss" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/VR.StreamFlickerFix/VR.StreamFlickerFix.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VR.StreamFlickerFix.Tests/VR.StreamFlickerFix.Tests.csproj" />
+  </Folder>
+</Solution>
