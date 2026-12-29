@@ -35,3 +35,7 @@ powershell -ExecutionPolicy Bypass -File installer\Build-Installer.ps1   # build
 ## The bug
 
 A reproducer that needs no game, and the full bug report: [VR.StaleFrameRepro](https://github.com/Dorennor/VR.StaleFrameRepro).
+
+## License
+
+[MIT](LICENSE)
